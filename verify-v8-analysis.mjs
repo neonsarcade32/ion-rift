@@ -17,7 +17,7 @@ await p.addInitScript(()=>{
 });
 const snap=()=>p.evaluate(()=>window.__ion.snapshot());
 async function shot(name){
- const dir='artifacts/v8-ecc-states';
+ const dir=process.env.ION_EVIDENCE_DIR||'artifacts/v8-ecc-states';
  await mkdir(dir,{recursive:true});
  const path=dir+'/analysis-'+name+'.png';
  await p.screenshot({path});
