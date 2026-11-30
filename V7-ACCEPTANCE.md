@@ -11,6 +11,20 @@ V7 continues the existing V6 working tree, not a rewrite. Original V2/V6 art, co
 - Independent `verify-v7-review.mjs` passed all three default sectors, error recovery, persisted 150 credits, audio scheduling (205 running oscillator starts), mute, mobile touch movement and map dimensions after fullscreen CSS fix. Screenshot inspection: distinctive cargo gantry and amber/graphite industrial details, green botanical architecture, violet observatory with planet and instrument; open floor remains sparse. Short samples at desktop 1280x720: median 16.7 ms, p95 16.8–16.9 ms, 103–112 calls, 86–167 geometries, approximate JS heap 21–23 MB. Not a sustained or controlled cold-cache benchmark. Human enjoyment, audible listening, physical device use not verified.
 - Final map CSS: emulated portrait 390x664 and landscape 844x390 measured map and Jump bounds with no intersection and map contained in viewport. `verify-v4-ui.mjs` passed legacy saves, mode entry, accessible settings, audio scheduling/mute, reload and mobile navigation. `verify-v5-elevation.mjs` landed on actual 3.2m cargo deck and observed 91 hover marker samples; no cells in that run. Final bundle `index-D9uoXx5r.js`, `index-iIn90ELt.css`.
 
+## Public deployment and regression
+
+Release `fac92660dbfb3cdba9ee1f4bab7b8776718b822a`, GitHub Pages run `46351122516` succeeded; live HTTP 200 served `index-D9uoXx5r.js` and `index-iIn90ELt.css`. Two production builds matched across 20 files; dist/docs hashes matched, `.nojekyll` and station license retained. Pages source main /docs. The Node 20 action deprecation and Vite chunk-size warnings are advisory.
+
+Actual separate public browser sessions at https://neonsarcade32.github.io/ion-rift/:
+
+- Independent worker-9 `verify-v7-restoration.mjs` exit 0: six ground scenarios, 300 credits, effects progress 1, cosmetics, storage/reload, mobile entry and map, all 16 assets, no page or HTTP errors.
+- `verify-v7-height-campaign.mjs` exit 0: all six elevated scenarios, normal movement and lift landing at the correct heights, credits 300, both variants persisted after reload; zero collected errors.
+- `verify-v7-expeditions.mjs` exit 0: six gold circuit completions, 6.96/13.87 cargo, 14.57/20.23 garden, 13.99/24.19 observatory simulation seconds; six records, 450 credits, restart, mobile map and pause/resume; zero collected errors.
+- Adapted `verify-v3-quick.mjs` exit 0: complete public three-sector Quick Shift, score 4551, saved best 33.434 simulation seconds, restart, mobile entry, zero collected errors. Local final build Quick Shift also passed, score 4813.
+- `verify-public.mjs` exit 0: regular public page without QA snapshot, all 16 model requests, desktop pointer lock, audio start, recharge, pause/resume, damage indication, game over/retry, mobile inputs and landscape layout; zero collected errors. Same smoke passed locally.
+
+Deployment passed within the stated scope. A successful release does not certify professional art quality or entertainment value.
+
 ## Limits
 
 All twelve restoration variants have functional browser evidence; final CSS fixes were tested separately. Human enjoyment and professional visual quality are not established. Repeated complete physical-phone play, sustained memory/thermal performance, later Endless missions, complete animation visual inspection and audible mix review remain unverified. Direct elevated drone/gadget interaction is not established by the exploration tests. Repository deployment evidence is recorded only after the actual public release and live checks.
