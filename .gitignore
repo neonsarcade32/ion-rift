@@ -3,4 +3,7 @@ dist/
 screens-*.png
 playwright-report/
 test-results/
+asset-smoke/
+*.blend1
+*.blend2
 
