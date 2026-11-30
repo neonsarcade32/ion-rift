@@ -1,0 +1,7 @@
+.panel:before{content:'ORBITAL LABS / IR-07'}
+#explorationMap{position:absolute;left:24px;bottom:24px;width:164px;z-index:3;pointer-events:none;background:#0a1924df;border:1px solid #517981;padding:7px;border-radius:6px;color:#d6f7ee;font:10px system-ui,sans-serif}
+#explorationMap canvas,#explorationMap svg{display:block;max-width:100%;height:auto}
+body:not(.expedition-mode) #explorationMap{display:none}
+.puzzle-feedback:focus{outline:2px solid #9ae7d0;outline-offset:3px}
+@media(pointer:coarse),(max-width:650px){#explorationMap{left:auto;right:max(12px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 140px);width:108px;padding:4px;font-size:9px}}
+@media(max-height:480px) and (orientation:landscape){#explorationMap{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 110px);width:100px}}

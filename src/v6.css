@@ -1,0 +1,12 @@
+/* Restoration terminal and persistent research career. */
+.panel:before{content:'ORBITAL LABS / IR-06'}
+.restoration-entry{width:100%;text-align:left;background:linear-gradient(90deg,#254a44,#172b38);border-color:#91dfb8;color:#d4ffe5}
+.restoration-brief{display:grid;gap:8px;margin:14px 0}
+.restoration-brief>div{padding:10px 12px;background:#112630;border-left:3px solid #85e3bf}
+.restoration-brief strong,.restoration-brief span{display:block;margin-top:5px}.restoration-brief span{font-size:12px;color:#a7c3c9}
+.puzzle-board,.career-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0}
+.puzzle-board>div,.career-stats>div{background:#10232c;border:1px solid #35535d;padding:12px;min-width:0}.puzzle-board strong{display:block;margin-top:6px;font-size:15px;line-height:1.3;color:#d4f8e9}.career-stats b{display:block;color:#a6f2d3;font-size:24px;margin-top:4px}
+.puzzle-feedback{color:#e7f8ed;background:#1c3837;border-left:3px solid #96f6c9;padding:10px;min-height:42px}
+.puzzle-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.puzzle-controls button{text-align:left;padding:10px;letter-spacing:0;min-height:60px}.puzzle-controls button b,.puzzle-controls button span{display:block}.puzzle-controls button span{font-size:11px;margin-top:4px;opacity:.8}.puzzle-controls .primary{grid-column:1/-1;text-align:center}
+.cosmetic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.cosmetic-card{display:grid;grid-template-columns:18px 1fr;gap:4px 8px;align-items:center;text-align:left;letter-spacing:0;padding:11px}.cosmetic-card i{width:18px;height:18px;background:var(--swatch);border-radius:50%;grid-row:1/3}.cosmetic-card b{font-size:13px}.cosmetic-card span{font-size:10px;color:#b4d2d8}
+@media(max-width:650px){.restoration-entry{text-align:center}.puzzle-board,.career-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.puzzle-controls button{font-size:13px}.puzzle-board>div,.career-stats>div{padding:9px}.cosmetic-card{padding:8px}}

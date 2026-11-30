@@ -1,0 +1,13 @@
+/* V5 expedition card and coherent research-terminal interface. */
+.panel{border-top-color:#8de8ed;background:linear-gradient(135deg,#142832f7,#0a131cf5);box-shadow:0 20px 70px #000a}
+.panel:before{content:'ORBITAL LABS / IR-05'}
+.expedition-entry{width:100%;border-color:#65b7c7;background:linear-gradient(90deg,#153744,#1b293b);color:#a7f4ff;text-align:left}
+.expedition-routes{display:grid;gap:10px;margin:14px 0 18px}
+.route-group{border-left:2px solid #55b7c5;background:#0b1924;padding:9px 12px}
+.route-group strong{display:block;color:#c6edf0;font-size:13px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}
+.route-choice{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:5px 0;padding:10px;background:#172a36;border-color:#294a58;border-left:1px solid #294a58}
+.route-choice b{color:#d7f8fa;font-size:13px}.route-choice span{text-align:right;font-size:11px}
+.expedition-mode #hud .bottom,.expedition-mode #reticle,.expedition-mode #fire,.expedition-mode #reload,.expedition-mode #swap{display:none}
+.expedition-mode #hud .top .right{border-right-color:#6de6f3}.expedition-mode #missionMeter{border-color:#6de6f3}.expedition-mode #missionProgress{background:#6de6f3}
+.expedition-mode .touchbuttons{grid-template-columns:1fr}.expedition-mode #jump{min-width:80px}
+@media(max-width:650px){.route-choice{align-items:flex-start;flex-direction:column;gap:3px}.route-choice span{text-align:left}.expedition-entry{text-align:center}.expedition-mode #hud .top .tag b{font-size:clamp(14px,4.5vw,21px)}}

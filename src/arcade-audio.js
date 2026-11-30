@@ -13,10 +13,34 @@ const cues = {
 };
 cues.start = cues.upgrade;
 cues.pickup = cues.clear;
+cues.routeBeacon = [[659, 659, .17, .035, 'sine'], [988, 988, .24, .025, 'sine', .14]];
+cues.puzzleSuccess = [[523, 523, .19, .035, 'sine'], [659, 659, .22, .033, 'sine', .1], [784, 784, .3, .03, 'sine', .2]];
+cues.puzzleInvalid = [[349, 330, .18, .032, 'sine'], [294, 294, .2, .022, 'triangle', .12]];
+cues.restorationComplete = [[262, 262, .9, .035, 'sine'], [392, 392, .8, .025, 'sine', .15], [523, 523, .7, .028, 'sine', .3], [659, 659, .65, .023, 'sine', .45], [784, 784, .8, .02, 'sine', .6]];
+cues.footstep = [[112, 74, .075, .022, 'triangle'], [260, 180, .04, .008, 'sine']];
+cues.lift = [[130, 260, .55, .035, 'sine', 0, .16], [390, 520, .42, .018, 'sine', .12, .12]];
+cues.terminal = [[740, 740, .11, .027, 'sine'], [554, 659, .19, .022, 'sine', .09]];
+for (const [alias, name] of Object.entries({
+  'route-beacon': 'routeBeacon', 'puzzle-success': 'puzzleSuccess',
+  'puzzle-invalid': 'puzzleInvalid', 'restoration-complete': 'restorationComplete'
+})) cues[alias] = cues[name];
 
-export function createArcadeAudio({ volume = .35, music = false } = {}) {
-  let context, master, musicBus, timer, disposed = false;
+const profiles = {
+  station: { chords: [[98, 146.83, 196], [110, 164.81, 220], [87.31, 130.81, 174.61], [98, 146.83, 220]], drift: 2, chime: 3, texture: 'triangle' },
+  observatory: { chords: [[110, 164.81, 246.94], [82.41, 164.81, 220]], drift: 3, chime: 4, texture: 'sine' },
+  cargo: { chords: [[65.41, 98, 130.81], [73.42, 110, 146.83]], drift: 1.5, chime: 2, texture: 'triangle' },
+  greenhouse: { chords: [[130.81, 196, 261.63], [146.83, 220, 293.66]], drift: 2.5, chime: 2.5, texture: 'sine' }
+};
+export function createArcadeAudio({ volume = .35, music = false, sector = 'station' } = {}) {
+  let context, master, musicBus, timer, disposed = false, unlocked = false;
   let level = normalize(volume), musicEnabled = Boolean(music), beat = 0;
+  let profile = profiles.station, resumePending, lastStep = -Infinity;
+  function setSector(value) {
+    const key = typeof value === 'string' ? value.toLowerCase() : '';
+    const next = Object.hasOwn(profiles, key) ? profiles[key] : profiles.station;
+    if (profile !== next) { profile = next; beat = 0; }
+  }
+  setSector(sector);
   const voices = new Set();
   const activeMusic = new Set();
   function normalize(value) {
@@ -56,8 +80,8 @@ export function createArcadeAudio({ volume = .35, music = false } = {}) {
     }
   }
   function tone(spec, pan, bus = master) {
-    if (!context || voices.size >= 48) return;
-    const [from, to, duration, amplitude, type, delay = 0] = spec;
+    if (!context || voices.size >= 48 || (bus === musicBus && activeMusic.size >= 10)) return;
+    const [from, to, duration, amplitude, type, delay = 0, attack = .012] = spec;
     const now = context.currentTime + delay;
     const osc = context.createOscillator(), gain = context.createGain();
     const voice = { osc, gain, panner: null };
@@ -68,7 +92,7 @@ export function createArcadeAudio({ volume = .35, music = false } = {}) {
       osc.frequency.setValueAtTime(from, now);
       osc.frequency.exponentialRampToValueAtTime(to, now + duration);
       gain.gain.setValueAtTime(.0001, now);
-      gain.gain.exponentialRampToValueAtTime(amplitude, now + Math.min(.012, duration / 3));
+      gain.gain.exponentialRampToValueAtTime(amplitude, now + Math.min(attack, duration / 3));
       gain.gain.exponentialRampToValueAtTime(.0001, now + duration);
       osc.connect(gain);
       if (typeof context.createStereoPanner === 'function' && pan !== 0) {
@@ -83,44 +107,64 @@ export function createArcadeAudio({ volume = .35, music = false } = {}) {
     } catch { stopVoice(voice); }
   }
   function tickMusic() {
-    if (!musicEnabled || !level || context?.state !== 'running') return;
-    const notes = [130.81, 164.81, 196, 164.81, 110, 130.81, 164.81, 196];
-    const f = notes[beat++ % notes.length];
-    tone([f, f, .65, .075, 'sine'], -.22, musicBus);
-    if (beat % 4 === 1) tone([f * 4, f * 4, .4, .022, 'sine'], .25, musicBus);
+    if (!unlocked || !musicEnabled || !level || context?.state !== 'running') return;
+    const { chords, drift, chime, texture } = profile;
+    const step = beat++;
+    const [root, fifth, upper] = chords[Math.floor(step / 4) % chords.length];
+    if (step % 4 === 0) {
+      tone([root, root * 1.003, 5.6, .038, 'sine', 0, 1.5], -.15, musicBus);
+      tone([fifth, fifth * .999, 5.2, .024, 'sine', 0, 1.4], .2, musicBus);
+      tone([upper, upper, 4.8, .014, texture, .2, 1.2], -.35, musicBus);
+    }
+    // Quiet ventilation-like tonal drift and occasional distant station chimes.
+    tone([root * (drift + .01), root * (drift - .01), 1.65, .012, 'sine', 0, .48], step % 2 ? .38 : -.38, musicBus);
+    if (step % 4 === 2) tone([upper * chime, upper * chime, 1.3, .012, 'sine', .15, .25], .5, musicBus);
   }
   function syncMusic() {
-    if (timer != null) { clearInterval(timer); timer = undefined; }
-    if (!musicEnabled || !level || context?.state !== 'running' || disposed) return;
+    if (!unlocked || !musicEnabled || !level || context?.state !== 'running' || disposed) {
+      if (timer != null) { clearInterval(timer); timer = undefined; }
+      return;
+    }
+    if (timer != null) return;
     tickMusic();
-    timer = setInterval(tickMusic, 750);
+    timer = setInterval(tickMusic, 1500);
   }
   async function unlock() {
     if (!ensure()) return false;
     try {
-      if (context.state === 'suspended' || context.state === 'interrupted') await context.resume();
-      if (disposed) return false;
+      if (context.state === 'suspended' || context.state === 'interrupted') {
+        resumePending ??= Promise.resolve(context.resume()).finally(() => { resumePending = undefined; });
+        await resumePending;
+      }
+      if (disposed || context.state !== 'running') return false;
+      unlocked = true;
       if (timer == null) syncMusic();
       return context.state === 'running';
     } catch { return false; }
   }
   function play(kind, { pan = 0 } = {}) {
-    if (!level || !Object.hasOwn(cues, kind) || !ensure()) return;
+    if (!unlocked || disposed || !level || !Object.hasOwn(cues, kind) || context?.state !== 'running') return;
+    if (kind === 'footstep') {
+      if (context.currentTime - lastStep < .2) return;
+      lastStep = context.currentTime;
+    }
     const position = Number.isFinite(pan) ? clamp(pan, -1, 1) : 0;
-    const emit = () => { if (!disposed && level) for (const spec of cues[kind]) tone(spec, position); };
-    if (context.state === 'running') emit();
-    else unlock().then(ok => { if (ok) emit(); });
+    for (const spec of cues[kind]) tone(spec, position);
   }
   function setVolume(value) {
+    if (disposed) return;
     level = normalize(value);
-    if (master) master.gain.setTargetAtTime(level, context.currentTime, .025);
+    if (master) master.gain.setTargetAtTime(level, context.currentTime, .06);
     if (!level) for (const voice of [...voices]) stopVoice(voice);
+    if (!level) beat = 0;
     syncMusic();
   }
   function setMusic(enabled) {
+    if (disposed) return;
     musicEnabled = Boolean(enabled);
     if (musicBus) musicBus.gain.setTargetAtTime(musicEnabled ? .35 : 0, context.currentTime, .04);
     if (!musicEnabled) for (const voice of [...activeMusic]) stopVoice(voice);
+    if (!musicEnabled) beat = 0;
     syncMusic();
   }
   function dispose() {
@@ -132,5 +176,5 @@ export function createArcadeAudio({ volume = .35, music = false } = {}) {
     master?.disconnect();
     if (context && context.state !== 'closed') context.close().catch(() => {});
   }
-  return { play, unlock, setVolume, setMusic, dispose };
+  return { play, unlock, setVolume, setMusic, setSector, dispose };
 }

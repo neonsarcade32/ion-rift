@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import {migrateCareer,recordRestoration,recordExpedition,selectCosmetic,unlockedCosmetics,COSMETICS} from '../src/research-career.js';
+
+const empty=migrateCareer(null);
+assert.equal(empty.credits,0);
+assert.deepEqual(unlockedCosmetics(empty).map(c=>c.id),['standard']);
+const first=recordRestoration(empty,{sector:1});
+assert.equal(first.firstClear,true);
+assert.equal(first.creditsEarned,50);
+assert.equal(empty.credits,0);
+assert.deepEqual(first.career.milestones,['first-restoration']);
+const reload=migrateCareer(JSON.parse(JSON.stringify(first.career)));
+const duplicate=recordRestoration(reload,{sector:'1'});
+assert.equal(duplicate.firstClear,false);
+assert.equal(duplicate.creditsEarned,0);
+assert.deepEqual(duplicate.career,reload);
+const next=recordRestoration(reload,{sector:2});
+assert.deepEqual(next.newUnlocks,['aurora']);
+assert.equal(selectCosmetic(next.career,'aurora').selected,'aurora');
+assert.equal(selectCosmetic(next.career,'spectral').selected,'standard');
+assert.equal(recordRestoration(next.career,{sector:101}).creditsEarned,0);
+assert.equal(recordRestoration(next.career,{sector:13}).creditsEarned,0);
+assert.equal(recordRestoration(next.career,{sector:'cargo'}).creditsEarned,0);
+assert.deepEqual(migrateCareer({restored:['12','13','cargo']}).restored,['12']);
+
+const survey={arenaId:'cargo',routeId:'survey',status:'complete',elapsed:35,medal:'silver'};
+assert.equal(recordExpedition(next.career,{...survey,status:'running'}).recorded,false);
+const route=recordExpedition(next.career,survey);
+assert.equal(route.firstClear,true);
+assert.equal(route.creditsEarned,75);
+assert.equal(recordExpedition(route.career,survey).creditsEarned,0);
+const faster=recordExpedition(route.career,{...survey,elapsed:20,medal:'gold'});
+assert.equal(faster.recorded,true);
+assert.equal(faster.creditsEarned,0);
+assert.equal(faster.career.expeditions['cargo:survey'].bestTime,20);
+assert.equal(recordExpedition(faster.career,survey).recorded,false);
+assert.equal(recordExpedition(faster.career,{...survey,arenaId:'unknown'}).recorded,false);
+
+const run={mode:'short',completed:true,sectors:3,seconds:60,score:500};
+const best=recordExpedition(faster.career,run);
+assert.equal(best.recorded,true);
+assert.equal(recordExpedition(best.career,run).recorded,false);
+assert.equal(recordExpedition(best.career,{...run,seconds:45}).career.runs.short.seconds,45);
+assert.equal(recordExpedition(best.career,{...run,sectors:4}).recorded,false);
+assert.equal(recordExpedition(best.career,{...run,mode:'endless',sectors:10}).career.runs.endless.sectors,10);
+
+const dirty=migrateCareer({credits:999999999,selected:'spectral',restored:['1','1','2','__proto__','999'],expeditions:{'cargo:survey':{bestTime:-1,medal:'gold'},'garden:survey':{bestTime:40,medal:'silver'},'unknown:survey':{bestTime:1,medal:'gold'}},runs:{short:{...run,seconds:Infinity}},milestones:['survey-master']});
+assert.equal(dirty.credits,175);
+assert.equal(dirty.selected,'standard');
+assert.deepEqual(dirty.restored,['1','2']);
+assert.deepEqual(Object.keys(dirty.expeditions),['garden:survey']);
+assert.deepEqual(dirty.runs,{});
+assert.equal(dirty.milestones.includes('survey-master'),false);
+assert.deepEqual(migrateCareer(dirty),dirty);
+assert.equal(COSMETICS.length,5);
+console.log('Research career migration, cosmetic thresholds, first-clear idempotence, expedition records PASS');
