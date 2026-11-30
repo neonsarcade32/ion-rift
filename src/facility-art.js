@@ -48,6 +48,6 @@ export function decorateFacility(scene,obstacles){
  vec3 surface=mix(vec3(0.13,0.23,0.31),vec3(0.47,0.66,0.68),band);
  diffuseColor.rgb=surface*light;`);
  };
- planet.position.set(42,29,-73);scene.add(planet);
+ planet.position.set(42,29,-73);scene.add(planet);return {planet};
 }
 
