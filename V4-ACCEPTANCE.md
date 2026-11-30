@@ -18,7 +18,19 @@ V4 retains the original stylized orbital research arcade, Quick Shift, Endless S
 
 ## Release and verification
 
-Authorized destination: https://neonsarcade32.github.io/ion-rift/ (neonsarcade32/ion-rift, main /docs). Release and live-test evidence will be recorded after the actual deployment and browser checks, not inferred from this local checkpoint.
+Authorized destination: https://neonsarcade32.github.io/ion-rift/ (neonsarcade32/ion-rift, main /docs). Gameplay release `e49f3d28b62ff528147545274a761cfdb7b393a7` pushed successfully. Pages run https://github.com/neonsarcade32/ion-rift/actions/runs/46346612498 completed successfully. Live HTTP 200 served `index-BMXoUQix.js` and `index-Bnoua6MV.css`.
+
+All seven browser scripts below executed separately from local testing, with `ION_URL=https://neonsarcade32.github.io/ion-rift/`, and exited 0:
+
+- `verify-public.mjs`: ten models, desktop load, pointer lock, gadget activation/recharge, audio start, pause, damage, restart, mobile portrait/landscape; no collected errors.
+- `verify-v4-repair.mjs`: keyboard pause, inert HUD, focus cycle, mission text and simulated asset failure followed by successful reload.
+- `verify-v4-storage-access.mjs`: six scenarios, malformed JSON/fields, inert markup, legacy milestone migration/persistence, keyboard navigation and both mobile orientations.
+- `verify-v3-quick.mjs`: all three arenas and missions, score 4888, best time 39.1253 simulation seconds, restart, returning-player persistence and mobile start; no collected errors.
+- `verify-v4-ui.mjs`: legacy save, modes, settings accessibility, audio scheduling/mute, reload and mobile navigation.
+- `verify-v3-quality.mjs`: short Edge samples at 1366x768, 1920x1080 and emulated mobile 390x664 all measured 60 FPS, p95 17 ms; menu-ready loading 1098/625/421 ms respectively. Touch movement, aim, jump, action/recharge and pause passed; no collected errors. Not a controlled cold-cache or sustained test.
+- `verify-v3-feedback.mjs`: warning animation, reduced-motion damage indication (shield 91, SHIELD −9 · LEFT), no-flash accessibility, mobile Quick Shift and controls; no collected errors.
+
+GitHub Pages reported a Node.js 20 deprecation advisory for its generated upload-artifact action; build and deployment still succeeded. Technical release accepted within tested scope; full product-quality acceptance remains conditional on the limits below.
 
 ## Outstanding limits
 
