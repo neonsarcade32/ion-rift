@@ -41,3 +41,18 @@ The original V2 screenshots showed a coherent industrial palette but a repetitiv
 Independent review (worker-1): independently ran encounter unit tests and inspected the sources, asset listing, license, UI and build configuration. Found that README was stale, `docs/models` was missing (the release is still V1), hybrid pointer detection could force touch controls, and the same arena and six-mission loop limit variety. No independent browser session, screenshot inspection or frame-rate measurement was performed. Documentation and primary-pointer detection have been revised; release staging, mission variety and modularization remain outstanding.
 
 Stage 3 verification: `npm run build`, `node tests/encounters.test.js`, `node verify-quality.mjs` and `node verify-art.mjs` passed. The 1280×720 hardware-accelerated Edge sample measured 61 FPS across 30 frames on AMD Radeon graphics, with 78 draw calls and 112,216 triangles at the sampled instant. SwiftShader measurements were about 10 FPS at 1366×768, 6 FPS at 1920×1080 and 17 FPS in mobile emulation; these are not physical-phone GPU benchmarks. Desktop, portrait and landscape layouts were inspected. Landscape touch controls were repositioned after screenshot inspection revealed overlap with the lower HUD; a bounding-box assertion then passed. No console errors were observed in the final art test. Remaining gates: sustained hardware and phone performance, additional mission/arena variety, original rigged animations, audible quality review, and live deployment verification.
+
+## V8 original art
+
+The six V8 models are project-original geometry and materials, generated using Blender 5.3, with no imported textures or third-party meshes. The existing station sample remains separately licensed; its MIT notice is preserved beside the model. Editable Blender scenes and two generator scripts are retained. Run each generator with Blender `--background --factory-startup --python-exit-code 1 --python` followed by its path.
+
+| Model | Role | GLB bytes | Triangles |
+|---|---|---:|---:|
+| v8-freight-carriage | Suspended logistics landmark | 351576 | 7956 |
+| v8-botanical-canopy | Suspended plant nursery | 520796 | 11216 |
+| v8-stellar-sculpture | Celestial landmark | 406560 | 6784 |
+| v8-cargo-foreground | Manifest and load inspection workstation | 424856 | 9436 |
+| v8-garden-foreground | Cultivation bench with authored leaves and nutrient vessels | 707712 | 15876 |
+| v8-observatory-foreground | Spectral console with optical assemblies | 985392 | 17956 |
+
+Foreground equipment replaces the visual mesh of selected existing nonterminal obstacle footprints; original collision and lift geometry is retained. Composition tests load real GLBs and verify all vertices fit the original prisms. The art is stylized and low-poly rather than a certified professional environment. See the V8 review for actual rendered findings.

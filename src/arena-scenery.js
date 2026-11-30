@@ -50,7 +50,7 @@ export function addArenaScenery(group, layout) {
     }
   } else if (layout.id === 'garden') {
     // Low planted beds and suspended irrigation banks form a greenhouse gallery.
-    for (const o of layout.obstacles.filter(o=>!o.landmarkCollider)) {
+    for (const o of layout.obstacles.filter((o,i)=>!o.landmarkCollider&&i!==6)) {
       const horizontal = o.w > o.d;
       const count = Math.min(5,Math.floor(Math.max(o.w,o.d)/2.8));
       for(let i=0;i<count;i++) {

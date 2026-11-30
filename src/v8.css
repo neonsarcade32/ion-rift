@@ -1,0 +1,59 @@
+.panel:before{content:'ORBITAL LABS / IR-08'}
+/* Survey information stays within the existing mission area rather than adding
+   another floating panel over the first-person view. */
+#fieldSurvey{display:none;font-size:11px;color:#a9edce;line-height:1.35;margin-top:5px;letter-spacing:.04em;overflow-wrap:anywhere}
+.field-survey-active #fieldSurvey{display:block}
+.field-survey-active #missionMeter{max-width:min(380px,calc(100vw - 32px))}
+.field-survey-active #explorationMap .map-caption{font-size:10px;line-height:1.3}
+@media(max-width:650px){#fieldSurvey{font-size:10px;letter-spacing:0;max-width:100%}.field-survey-active #explorationMap .map-caption{font-size:9px}}
+/* Exploration HUD: keep the objective and world readable, with pause outside
+   the central sightline. Compact controls retain their touch target sizes. */
+.expedition-mode #hud .top .tag{padding:8px 11px;min-width:0}
+.expedition-mode #hud .top .tag b{font-size:20px}
+.expedition-mode #hud .top .tag:first-child small{display:none}
+.expedition-mode #hud .top .right{margin-right:52px}
+.expedition-mode #pauseBtn{left:auto;right:12px;top:20px;transform:none;min-width:44px;min-height:44px}
+.expedition-mode #missionMeter{padding:7px 10px}
+#fieldSurvey{font-weight:600;color:#bdf7e0}
+.load-status{font-size:14px;color:#cce5e5}
+.load-track{width:100%;height:7px;border-radius:3px;accent-color:#8de8ed}
+.field-analysis{margin:12px 0;padding:12px;border:1px solid #547a70;background:#102921}
+.field-analysis h3{font-size:16px;margin:0 0 8px;color:#d8ffe8}
+.field-analysis p{margin:6px 0;font-size:13px;color:#c8e4da}
+.field-analysis .field-analysis-options{display:grid;gap:6px}
+.field-analysis button{min-height:44px;text-align:left;font-size:13px;letter-spacing:0}
+.field-analysis button[aria-pressed=true]{border-color:#a6f2d3;background:#234e40}
+.field-analysis button[aria-pressed=true]:disabled{opacity:1;color:#d8ffe8}
+.field-analysis #analysisFeedback:focus{outline:2px solid #a6f2d3;outline-offset:3px}
+.terminal-panel .terminal-grid{display:grid;gap:16px;align-items:start}
+.terminal-panel .field-analysis{margin:0}
+.terminal-panel .puzzle-board{margin-top:0}
+@media(min-width:900px){
+ .panel.terminal-panel{width:min(1040px,100%);padding:28px 32px}
+ .terminal-panel .terminal-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .terminal-panel .field-analysis{margin:0;position:sticky;top:0}
+ .terminal-panel .puzzle-controls button{min-height:52px}
+}
+@media(max-width:899px){.terminal-panel .field-analysis{margin:4px 0 10px}.terminal-panel .terminal-grid{gap:10px}}
+@media(max-width:650px) and (min-height:501px){
+ .expedition-mode #hud .top{gap:6px}
+ .expedition-mode #hud .top .tag:first-child{width:58%}
+ .expedition-mode #hud .top .tag.right{width:39%;margin-right:0}
+ .expedition-mode #hud .top .tag b{font-size:16px}
+ .expedition-mode #hud .top .tag{padding:7px 8px}
+ .expedition-mode #missionMeter{top:calc(max(8px,env(safe-area-inset-top)) + 82px);width:calc(100% - 68px);max-width:none;min-height:44px}
+ .expedition-mode #pauseBtn{top:calc(max(8px,env(safe-area-inset-top)) + 82px);right:8px}
+ .expedition-mode #notice{top:calc(max(8px,env(safe-area-inset-top)) + 172px);font-size:12px}
+ .expedition-mode #lookpad{top:185px}
+ .field-survey-active #fieldSurvey{font-size:10px;line-height:1.25}
+}
+@media(max-height:500px) and (pointer:coarse){
+ .expedition-mode #hud .top .tag{max-width:26vw;padding:6px 8px}
+ .expedition-mode #hud .top .tag b{font-size:15px}
+ .expedition-mode #hud .top .right{margin-right:48px}
+ .expedition-mode #missionMeter{width:33vw;max-width:33vw;top:8px;min-height:40px}
+ .expedition-mode #pauseBtn{right:12px;top:8px}
+ .expedition-mode #lookpad{top:112px}
+ .expedition-mode #notice{top:34%;font-size:12px}
+ .field-survey-active #fieldSurvey{font-size:10px;line-height:1.25}
+}

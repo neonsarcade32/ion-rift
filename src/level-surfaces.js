@@ -3,7 +3,7 @@ import * as T from 'three';
 export function createLevelSurface(id){
  const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
  const garden=id==='garden',obs=id==='observatory';
- const colors=garden?['#9ca99c','#82968b','#c0c7b8','#657d71']:obs?['#343747','#232838','#65728c','#44495e']:['#59616b','#353d46','#909ca6','#697682'];
+ const colors=garden?['#596b65','#394f48','#83978c','#365b4a']:obs?['#343747','#232838','#65728c','#44495e']:['#59616b','#353d46','#909ca6','#697682'];
  g.fillStyle=colors[0];g.fillRect(0,0,512,512);
  const gradient=g.createLinearGradient(0,0,512,512);gradient.addColorStop(0,colors[2]);gradient.addColorStop(.15,colors[0]);gradient.addColorStop(.85,colors[0]);gradient.addColorStop(1,colors[1]);g.fillStyle=gradient;g.fillRect(5,5,502,502);
  g.strokeStyle=colors[1];g.lineWidth=8;g.strokeRect(4,4,504,504);

@@ -1,0 +1,129 @@
+{
+  "contract": "V8-ECC-DESIGN.md",
+  "targetViewports": [
+    "1280x720",
+    "390x664",
+    "844x390"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Frozen index-By6V-u9Q.js: keyboard focus and forward/reverse Tab wrap in settings; named controls; conservative composited contrast for sampled settings/HUD text 11.82:1 to 16.33:1; optional-analysis focus moves to feedback and returning to terminal resets scroll. Scoped automated keyboard/contrast checks, not full WCAG, screen reader or physical device certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "verify-v8-ecc-states.mjs: no tested HUD/map/pause/stick overlap or out-of-bounds at exact 390x664 and 844x390. Independent reviewer inspected nine desktop/mobile sector screenshots on same frozen bundle. Desktop terminal uses two columns; content remains scrollable."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Hold last of 22 GLBs; initial loading panel, actual intermediate model progress, ready menu all captured."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Fresh-save ready menu and zero-progress expedition/restoration views captured by independent review."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Abort freight GLB, visible focused retry button, Enter reload and 22-model recovery."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Cargo variant 0 normal movement: first observation revealed one clue only, choices disabled, return-to-field and terminal re-entry work; no premature reward."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Correct interpretation followed by restored sector, separate distinction, 50 restoration credits and legacy records retained across reload; screenshots of actual UI."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "No account, authentication, payment or protected-data content state. Browser pointer lock remains an existing gesture-driven control; denial is not separately certified."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1280x720",
+      "artifact": "artifacts/v8-review/desktop-cargo.png",
+      "observation": "Industrial gantry and freight equipment; clear paths but sparse center floor."
+    },
+    {
+      "viewport": "1280x720",
+      "artifact": "artifacts/v8-review/desktop-garden.png",
+      "observation": "Nursery signage, cultivation bench, branching irrigation markings; large open area."
+    },
+    {
+      "viewport": "1280x720",
+      "artifact": "artifacts/v8-review/desktop-observatory.png",
+      "observation": "Optical console, radial floor and celestial backdrop."
+    },
+    {
+      "viewport": "390x664",
+      "artifact": "artifacts/v8-review/mobile-cargo.png",
+      "observation": "Compact expedition HUD, map contained; peripheral equipment cropped by portrait view."
+    },
+    {
+      "viewport": "390x664",
+      "artifact": "artifacts/v8-review/mobile-garden.png",
+      "observation": "Nursery framing and map with compact controls."
+    },
+    {
+      "viewport": "390x664",
+      "artifact": "artifacts/v8-review/mobile-observatory.png",
+      "observation": "Celestial silhouette and contained map; peripheral props less visible."
+    },
+    {
+      "viewport": "844x390",
+      "artifact": "artifacts/v8-review/landscape-cargo.png",
+      "observation": "Exact landscape, pause off central sightline; map and controls contained."
+    },
+    {
+      "viewport": "844x390",
+      "artifact": "artifacts/v8-review/landscape-garden.png",
+      "observation": "Exact landscape nursery framing and visible equipment."
+    },
+    {
+      "viewport": "844x390",
+      "artifact": "artifacts/v8-review/landscape-observatory.png",
+      "observation": "Exact landscape radial floor, planet and research consoles."
+    },
+    {
+      "viewport": "1280x720",
+      "artifact": "artifacts/v8-ecc-states/1280x720-loading-partial.png",
+      "observation": "Real model loading progress while final asset delayed."
+    },
+    {
+      "viewport": "1280x720",
+      "artifact": "artifacts/v8-ecc-states/1280x720-error.png",
+      "observation": "Focused reload recovery for simulated model request failure."
+    },
+    {
+      "viewport": "1280x720",
+      "artifact": "artifacts/v8-ecc-states/1280x720-keyboard-settings.png",
+      "observation": "Named controls and visible focus after keyboard navigation."
+    },
+    {
+      "viewport": "1280x720",
+      "artifact": "artifacts/v8-ecc-states/analysis-partial.png",
+      "observation": "One collected clue, disabled choices, two-column terminal."
+    },
+    {
+      "viewport": "1280x720",
+      "artifact": "artifacts/v8-ecc-states/analysis-completed.png",
+      "observation": "Confirmed interpretation and focus on feedback."
+    },
+    {
+      "viewport": "1280x720",
+      "artifact": "artifacts/v8-ecc-states/analysis-result.png",
+      "observation": "Restoration success and independently recorded field distinction."
+    },
+    {
+      "viewport": "390x664",
+      "artifact": "artifacts/v8-ecc-states/390x664-field-hud.png",
+      "observation": "Measured portrait field HUD and map bounds, no tested overlap."
+    },
+    {
+      "viewport": "844x390",
+      "artifact": "artifacts/v8-ecc-states/844x390-field-hud.png",
+      "observation": "Measured exact landscape HUD, map and pause bounds, no tested overlap."
+    }
+  ]
+}
